@@ -44,6 +44,18 @@ Forward Enterprise documents on-prem deployment, and NetPilot *says* it offers a
 option (an unverified vendor claim). AEGIS complements them; it does not replace them. See
 [`docs/STRATEGY_2026-10.md`](docs/STRATEGY_2026-10.md) §3.
 
+## Open core
+
+Everything in this repository is open source under the Apache License 2.0.
+
+What ships here is the **community tier**: the deterministic simulator twin
+plus the full preflight, evidence, and offline-verification pipeline —
+runnable fully offline with no commercial component.
+
+The **live tier** — the real containerlab twin and the integrated
+air-gapped product built on it — is the commercial offering and is not
+part of this repository.
+
 ![AEGIS architecture](docs/architecture.svg)
 
 ## Demo
@@ -194,7 +206,7 @@ see [`SECURITY.md`](SECURITY.md).
 | OSCAL AR + CAB export | integrity-gated JSON | yes |
 | compliance frameworks | per-module `SELF_TEST` (incl. Junos set + `{}` form) | yes |
 | seal / authority / ceiling / LLM egress / wedge | property suites | yes |
-| hardening (G0 seal, SoD, replay, ledger + rejections, SIEM anchor, peer-AS policy, CSP, air-gap default, prod mode, CLI) | 73 checks | yes |
+| hardening (G0 seal, SoD, replay, ledger + rejections, SIEM anchor, peer-AS policy, CSP, air-gap default, prod mode, CLI) | 77 checks | yes |
 | intent engine (spec, differential, fidelity gate, fail-closed) | 51 checks, fixture oracle | yes |
 | **live Batfish** intents (real `batfish/allinone`) | Cisco ACL regression fixture | yes (`batfish` job) |
 | Bandit SAST · pip-audit · container smoke | gate on HIGH / any CVE / non-root | yes |
